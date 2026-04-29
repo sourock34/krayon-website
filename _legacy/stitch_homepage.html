@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krayan | Managed Procurement Execution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#004e5c",
+                      "secondary-container": "#dae2fd",
+                      "surface-container-high": "#dbe9ff",
+                      "tertiary-container": "#99a7be",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "outline": "#6d797d",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#acedff",
+                      "on-tertiary-container": "#2f3d50",
+                      "on-tertiary-fixed": "#0d1c2e",
+                      "background": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#515f74",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#3a485b",
+                      "on-surface-variant": "#3d494c",
+                      "error": "#ba1a1a",
+                      "secondary": "#565e74",
+                      "surface-container": "#e5efff",
+                      "inverse-surface": "#233143",
+                      "surface": "#f8f9ff",
+                      "surface-tint": "#00687a",
+                      "surface-container-highest": "#d4e4fa",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "tertiary-fixed-dim": "#b9c7df",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "inverse-primary": "#4cd7f6",
+                      "on-primary-container": "#00424f",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#e9f1ff",
+                      "surface-container-low": "#eef4ff",
+                      "surface-dim": "#ccdbf2",
+                      "outline-variant": "#bcc9cd",
+                      "on-background": "#0d1c2d",
+                      "on-surface": "#0d1c2d",
+                      "on-error": "#ffffff",
+                      "primary-container": "#06b6d4",
+                      "surface-variant": "#d4e4fa",
+                      "primary": "#00687a",
+                      "on-primary-fixed": "#001f26",
+                      "tertiary-fixed": "#d5e3fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00687a 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #00687a 0%, #06b6d4 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 py-4 max-w-full mx-auto font-['Manrope'] font-semibold tracking-tight">
+<div class="text-2xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">Krayan</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-cyan-700 dark:text-cyan-300 border-b-2 border-cyan-500 pb-1 hover:text-cyan-600 transition-colors" href="#">Vendors</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 transition-colors" href="#">Analytics</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 transition-colors" href="#">Consulting</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 transition-colors" href="#">Training</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 transition-colors" href="#">Plans</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 transition-colors" href="#">Commodity</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden lg:block px-5 py-2 text-sm font-label text-primary border border-outline-variant rounded-md hover:bg-surface-container transition-colors">Free Demo</button>
+<button class="px-5 py-2 text-sm font-label text-white bg-primary-gradient rounded-md shadow-lg shadow-cyan-900/10 active:scale-95 duration-200">Book Consultation</button>
+</div>
+</div>
+<div class="bg-gradient-to-r from-transparent via-slate-200/50 to-transparent h-[1px]"></div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative px-8 py-20 lg:py-32 overflow-hidden">
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-surface-container-high via-surface to-background"></div>
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/20 text-primary font-semibold text-xs tracking-wider uppercase">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</span>
+                        India's Premier Procurement Partner
+                    </div>
+<h1 class="text-5xl lg:text-7xl font-headline font-extrabold tracking-tighter text-on-background leading-[1.1]">
+                        Managed procurement execution for <span class="text-gradient">better buying outcomes.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                        Sourcing smarter, negotiating harder, onboarding better vendors, and training stronger supply chain teams for the modern Indian enterprise.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-primary-gradient text-white rounded-md font-bold text-sm tracking-widest uppercase hover:shadow-xl transition-all">Book a Procurement Consultation</button>
+<button class="px-8 py-4 bg-surface-container-lowest text-primary border border-outline-variant rounded-md font-bold text-sm tracking-widest uppercase hover:bg-surface-container transition-all">Call for a Free Demo</button>
+<button class="w-full sm:w-auto px-8 py-4 text-on-surface-variant font-medium text-sm flex items-center justify-center gap-2 hover:text-primary transition-colors">
+                            Vendor Registration 
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl rotate-3 scale-95 relative z-10">
+<img class="w-full h-full object-cover" data-alt="high-end corporate warehouse with organized shelving and logistics staff in professional attire working with digital tablets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2bIuVt0NMcOfEvXXAewT3LK6bu_E46Tubqfswp71Wqu5jvPzvwOoBuPD_nA_CfZOG3VMC6SCgKByfdcKeLCAN8tmxGFrXmFjZvW1N-a6U-ParE8fUDC9g-4_eRyvxFykJUs6wtYeT7DP5SyLqF50oq7-e32qSBztiruawhrSv_8g4ImCtiD0JWn5pd5vea9euhh_vLVOjQrHo-83vMCAw0OePIiWRJ9SKw2_0yQ8559Rvek3jnQN5fTX9poIx3UaBLyYrgRYIac"/>
+</div>
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Vendor Management (Bento Grid) -->
+<section class="px-8 py-24 max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="text-3xl font-headline font-bold text-on-background mb-4">Sophisticated Vendor Management</h2>
+<div class="w-20 h-1 bg-primary-container rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="md:col-span-2 p-8 rounded-xl bg-surface-container-low border-l-4 border-primary shadow-sm hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="inventory_2">inventory_2</span>
+<h3 class="text-2xl font-headline font-bold mb-4">End-to-End Governance</h3>
+<p class="text-on-surface-variant leading-relaxed">We handle the full lifecycle from strategic sourcing to qualification. Our framework ensures every supplier meets rigorous Indian compliance standards and ESG benchmarks.</p>
+</div>
+<div class="p-8 rounded-xl bg-white shadow-sm border border-outline-variant/10 hover:translate-y-[-4px] transition-all">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-4" data-icon="verified_user">verified_user</span>
+<h3 class="text-xl font-headline font-bold mb-2">Qualification</h3>
+<p class="text-sm text-on-surface-variant">Automated verification of GST, MSME status, and financial health.</p>
+</div>
+<div class="p-8 rounded-xl bg-white shadow-sm border border-outline-variant/10 hover:translate-y-[-4px] transition-all">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-4" data-icon="handshake">handshake</span>
+<h3 class="text-xl font-headline font-bold mb-2">Sourcing</h3>
+<p class="text-sm text-on-surface-variant">Access to a pre-vetted database of 15,000+ industrial vendors across India.</p>
+</div>
+<div class="md:col-span-2 p-8 rounded-xl bg-primary text-white flex items-center gap-8 overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="text-2xl font-headline font-bold mb-4">Compliance &amp; Onboarding</h3>
+<p class="opacity-90 max-w-md">Streamlined digital onboarding workflows that reduce vendor setup time by 70% while maintaining absolute transparency.</p>
+</div>
+<span class="material-symbols-outlined text-[120px] absolute -right-4 -bottom-4 opacity-10 rotate-12 transition-transform group-hover:scale-110" data-icon="quick_reference_all">quick_reference_all</span>
+</div>
+</div>
+</section>
+<!-- Analytics Section -->
+<section class="bg-surface-container-lowest py-24 px-8 border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container-low rounded-xl">
+<div class="text-3xl font-headline font-extrabold text-primary mb-1">14%</div>
+<div class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Avg. Spend Savings</div>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl">
+<div class="text-3xl font-headline font-extrabold text-primary mb-1">3.2 Days</div>
+<div class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">RFQ Turnaround</div>
+</div>
+<div class="col-span-2 p-6 bg-white shadow-xl rounded-xl border border-outline-variant/5">
+<div class="flex justify-between items-end mb-6">
+<div>
+<div class="text-sm font-medium text-on-surface-variant">Monthly Spend Analysis</div>
+<div class="text-xl font-headline font-bold">₹12.4 Cr <span class="text-green-600 text-xs font-normal">↑ 4.2%</span></div>
+</div>
+<div class="flex gap-1">
+<div class="w-2 h-12 bg-primary-container/20 rounded-full"></div>
+<div class="w-2 h-16 bg-primary-container/40 rounded-full"></div>
+<div class="w-2 h-20 bg-primary-container/60 rounded-full"></div>
+<div class="w-2 h-24 bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">Raw Materials</span><span class="font-bold">45%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[45%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<h2 class="text-4xl font-headline font-bold">Unrivaled Spend Intelligence</h2>
+<p class="text-lg text-on-surface-variant leading-relaxed">Data is the bedrock of procurement. We provide real-time dashboards that track every rupee from intent to invoice.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container" data-icon="check_circle">check_circle</span> RFQ Performance tracking</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container" data-icon="check_circle">check_circle</span> Category-wise savings dashboards</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container" data-icon="check_circle">check_circle</span> Vendor risk scores and reliability analytics</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Consulting Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="relative rounded-3xl overflow-hidden bg-on-surface p-12 lg:p-20 text-white">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="professional consulting session with blueprints and digital tablets on a clean modern office table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt8RZLgyIH7Y_FwEDXqoNJXggSbVtOE5ph9-USlRYi_gtb5o4mx4trGNHD0iNRe6FWOp96RxEBfdI7t9QmXkre7wy6nAwQ1dVGefdtmvrvcAEHLkIL2p53hTt72ht9q7eoVDxwywO6xiBm8ggc335D_3z3Lp1_E_vjBK5QFh-6D2dD1nYMJeEmOjAG5nB7ZUamx0pw5vgUCfqpod_HY6ToaeaMNf70X6Fp1FKkJ4EzZStuW6tjgFu51pDvnpFgwsAFBMaz0RXszL8"/>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-4xl font-headline font-bold mb-6">Your Managed Procurement Agent</h2>
+<p class="text-xl opacity-80 mb-10 leading-relaxed">Krayan operates as an extension of your company. Within a strict authorization framework, we execute negotiations and onboarding while you maintain ultimate strategic control.</p>
+<div class="grid sm:grid-cols-2 gap-8">
+<div>
+<div class="text-primary-container font-bold mb-2">Authorization Shield</div>
+<p class="text-sm opacity-60 text-balance">Every transaction is validated through your internal hierarchy before execution.</p>
+</div>
+<div>
+<div class="text-primary-container font-bold mb-2">Zero-Leakage Framework</div>
+<p class="text-sm opacity-60 text-balance">Eliminating systemic waste through standardized procurement policies.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Commodity Prices Section -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+<div>
+<h2 class="text-3xl font-headline font-bold mb-2">Commodity Intelligence</h2>
+<p class="text-on-surface-variant">LME-linked metals tracking for real-time cost basis</p>
+</div>
+<div class="text-xs font-bold text-on-surface-variant bg-white px-4 py-2 rounded-lg border border-outline-variant/10 shadow-sm">
+                        Updated: 10 mins ago • Source: LME.com
+                    </div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary-container">
+<div class="text-xs font-bold text-on-surface-variant mb-1">COPPER</div>
+<div class="text-xl font-headline font-bold">$9,234.0</div>
+<div class="text-xs text-green-600 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +1.2%
+                        </div>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary">
+<div class="text-xs font-bold text-on-surface-variant mb-1">ALUMINUM</div>
+<div class="text-xl font-headline font-bold">$2,456.5</div>
+<div class="text-xs text-red-600 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span> -0.4%
+                        </div>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary-container">
+<div class="text-xs font-bold text-on-surface-variant mb-1">ZINC</div>
+<div class="text-xl font-headline font-bold">$2,812.0</div>
+<div class="text-xs text-green-600 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +0.8%
+                        </div>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary">
+<div class="text-xs font-bold text-on-surface-variant mb-1">NICKEL</div>
+<div class="text-xl font-headline font-bold">$16,740</div>
+<div class="text-xs text-on-surface-variant mt-2">Stable</div>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary-container">
+<div class="text-xs font-bold text-on-surface-variant mb-1">LEAD</div>
+<div class="text-xl font-headline font-bold">$2,089.5</div>
+<div class="text-xs text-red-600 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span> -0.1%
+                        </div>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm border-t-2 border-primary">
+<div class="text-xs font-bold text-on-surface-variant mb-1">TIN</div>
+<div class="text-xl font-headline font-bold">$31,245</div>
+<div class="text-xs text-green-600 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +2.4%
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cost Breakup Tool -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-12 gap-12">
+<div class="lg:col-span-5">
+<h2 class="text-3xl font-headline font-bold mb-6">Landed Cost Simulator</h2>
+<p class="text-on-surface-variant mb-8">Analyze total cost of ownership including logistics and statutory duties. Calculate instant savings scenarios.</p>
+<div class="space-y-4 p-8 bg-surface-container-lowest rounded-2xl border border-outline-variant/10 shadow-xl">
+<div class="grid gap-2">
+<label class="text-xs font-bold text-on-surface-variant">BASE MATERIAL PRICE (INR)</label>
+<input class="bg-surface-container-low border-none rounded-md focus:ring-2 focus:ring-primary-container" type="number" value="150000"/>
+</div>
+<div class="grid gap-2">
+<label class="text-xs font-bold text-on-surface-variant">QUANTITY (MT)</label>
+<input class="bg-surface-container-low border-none rounded-md focus:ring-2 focus:ring-primary-container" type="number" value="10"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="grid gap-2">
+<label class="text-xs font-bold text-on-surface-variant">FREIGHT (%)</label>
+<input class="bg-surface-container-low border-none rounded-md" type="number" value="2.5"/>
+</div>
+<div class="grid gap-2">
+<label class="text-xs font-bold text-on-surface-variant">GST (%)</label>
+<input class="bg-surface-container-low border-none rounded-md" type="number" value="18"/>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-md mt-4 hover:bg-on-primary-fixed-variant transition-colors">Recalculate Savings</button>
+</div>
+</div>
+<div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-outline-variant/10 flex flex-col">
+<div class="mb-8 border-b border-outline-variant/10 pb-4 flex justify-between items-center">
+<span class="font-bold text-primary">Simulation Result</span>
+<span class="text-sm text-green-600 font-bold bg-green-50 px-3 py-1 rounded-full">Est. Savings: ₹1.42 Lacs</span>
+</div>
+<div class="flex-grow overflow-auto">
+<table class="w-full text-sm">
+<thead>
+<tr class="text-on-surface-variant border-b border-outline-variant/10">
+<th class="text-left py-3 font-semibold">Component</th>
+<th class="text-right py-3 font-semibold">Current (INR)</th>
+<th class="text-right py-3 font-semibold text-primary">Krayan Opt. (INR)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr>
+<td class="py-4">Base Material</td>
+<td class="text-right">15,00,000</td>
+<td class="text-right font-bold text-primary">14,25,000</td>
+</tr>
+<tr>
+<td class="py-4">Inbound Freight</td>
+<td class="text-right">37,500</td>
+<td class="text-right">31,000</td>
+</tr>
+<tr>
+<td class="py-4">Statutory Duties</td>
+<td class="text-right">22,500</td>
+<td class="text-right">22,500</td>
+</tr>
+<tr class="bg-surface-container-low font-bold">
+<td class="py-4 px-2">Total Landed Cost</td>
+<td class="text-right px-2">15,60,000</td>
+<td class="text-right px-2 text-primary">14,78,500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Corporate Training -->
+<section class="py-24 px-8 bg-on-surface text-white overflow-hidden relative">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8 relative z-10">
+<h2 class="text-4xl font-headline font-bold">Upskilling for Supply Chain Excellence</h2>
+<p class="text-xl opacity-70 leading-relaxed">Elite procurement teams are built, not born. Krayan provides immersive workshops and analytics literacy programs designed for the Indian industrial landscape.</p>
+<div class="space-y-6">
+<div class="flex gap-4 p-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">Advanced Negotiation</h4>
+<p class="text-sm opacity-60">High-stakes simulation-based programs for buyer psychology.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">Analytics Literacy</h4>
+<p class="text-sm opacity-60">Mastering spend-cube analysis and statistical forecasting.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="rounded-2xl border-8 border-white/10 overflow-hidden shadow-2xl">
+<img class="w-full grayscale hover:grayscale-0 transition-all duration-700" data-alt="modern corporate workshop with professional mentors guiding a team around a large interactive screen showing procurement data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ9ovkZROtz_THDmBPvk86hwSJ8Y-nfVcb7Z7N6KSpfXMGkXlEbFDRaZ8yivhNJvPpfk9UnnV6ImYOugaRisyN1uiwcieOaYN-pCJB4QPaK-mgrWsogndqL8GN6AHxGFai6e4JX4vRLvrRb5ZJI_KXatlXUeF4SoLUwhg7ZFsUDT3AxsOpzWXA_dEsnsxzr7zpZRCocxHQT7z4fcSDfPjtZcq2-WeUmtzyDNgwUdbp464HlAznT3usVJRB4U5R0IDOF13dwPjF998"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Plans Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-headline font-bold mb-4">Engagement Models</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Flexible structures built to align our incentives with your savings targets.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="p-8 bg-white rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col h-full">
+<h3 class="text-xl font-headline font-bold mb-4">Savings-linked</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-grow">A performance-first model where we earn only when you save. Purely success-fee based.</p>
+<ul class="space-y-3 mb-8 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Spot Sourcing</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Negotiation Service</li>
+</ul>
+<button class="w-full py-3 border border-primary text-primary font-bold rounded-md hover:bg-primary/5 transition-colors">Select Model</button>
+</div>
+<div class="p-8 bg-primary-container/5 rounded-2xl shadow-xl border-2 border-primary-container flex flex-col h-full relative">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Most Popular</div>
+<h3 class="text-xl font-headline font-bold mb-4">Hybrid Retainer</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-grow">Monthly retainer plus a reduced savings share. Ideal for mid-market manufacturing.</p>
+<ul class="space-y-3 mb-8 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Monthly Spend Review</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Vendor Management</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Market Intel Access</li>
+</ul>
+<button class="w-full py-3 bg-primary-gradient text-white font-bold rounded-md hover:shadow-lg transition-all">Start Hybrid</button>
+</div>
+<div class="p-8 bg-white rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col h-full">
+<h3 class="text-xl font-headline font-bold mb-4">Enterprise Desk</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-grow">Your dedicated procurement outsourcing partner. Full integration and on-site support.</p>
+<ul class="space-y-3 mb-8 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Dedicated Buyer Team</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" data-icon="done">done</span> Custom API Integration</li>
+</ul>
+<button class="w-full py-3 border border-primary text-primary font-bold rounded-md hover:bg-primary/5 transition-colors">Request Quote</button>
+</div>
+</div>
+</section>
+<!-- Testimonials & CTA -->
+<section class="py-24 px-8 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-24 items-center">
+<div>
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="text-3xl font-headline font-semibold mb-8 text-on-surface leading-tight italic">
+                            "Krayan transformed our supply chain from a cost center into a strategic lever. Their metals intelligence alone saved us 8% on annual procurement."
+                        </blockquote>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div>
+<div class="font-bold">Director of Operations</div>
+<div class="text-sm text-on-surface-variant">Leading EPC Firm, Maharashtra</div>
+</div>
+</div>
+</div>
+<div class="bg-surface p-12 rounded-3xl border border-primary-container/20 text-center relative overflow-hidden">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<h3 class="text-3xl font-headline font-bold mb-6">Ready to optimize your procurement?</h3>
+<p class="text-on-surface-variant mb-10">Join 50+ Indian enterprises sourcing smarter with Krayan.</p>
+<div class="flex flex-col gap-4">
+<button class="w-full py-4 bg-primary-gradient text-white font-bold rounded-md text-sm uppercase tracking-widest shadow-xl active:scale-95 duration-200">Call for a Free Demo</button>
+<p class="text-xs text-on-surface-variant">No commitment required. 30-min discovery call.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 px-8 py-16 max-w-7xl mx-auto font-['Inter'] text-sm text-slate-500 dark:text-slate-400">
+<div class="col-span-2 lg:col-span-1">
+<div class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-6">Krayan</div>
+<p class="mb-6 opacity-75">Transforming industrial procurement with technology and strategy.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="language">language</span>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="chat_bubble">chat_bubble</span>
+</div>
+</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100 mb-4">Solutions</div>
+<ul class="space-y-3">
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Vendor Management</a></li>
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Analytics</a></li>
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Consulting</a></li>
+</ul>
+</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100 mb-4">Resources</div>
+<ul class="space-y-3">
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Commodity Prices</a></li>
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Cost Breakup Tool</a></li>
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Corporate Training</a></li>
+</ul>
+</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100 mb-4">Legal</div>
+<ul class="space-y-3">
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 hover:text-cyan-600 hover:translate-x-1 transition-transform inline-block" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="px-8 py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
+            © 2024 Krayan Procurement Consultancy. Empowering India's B2B Ecosystem.
+        </div>
+</footer>
+</body></html>

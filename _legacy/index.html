@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krayan | Managed Procurement Execution</title>
+  <meta name="description" content="India's premier managed procurement consultancy. Sourcing smarter, negotiating harder, and building stronger supply chains for the modern Indian enterprise." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Krayan</a>
+      <div class="nav-links">
+        <a href="#vendors" class="nav-link nav-link--active">Vendors</a>
+        <a href="#analytics" class="nav-link">Analytics</a>
+        <a href="#consulting" class="nav-link">Consulting</a>
+        <a href="#training" class="nav-link">Training</a>
+        <a href="#plans" class="nav-link">Plans</a>
+        <a href="#commodity" class="nav-link">Commodity</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn--ghost" onclick="openCta()">Free Demo</button>
+        <button class="btn btn--primary" onclick="openCta()">Book Consultation</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="mobileNav">
+      <a href="#vendors" class="nav-mobile-link" onclick="toggleMobileNav()">Vendors</a>
+      <a href="#analytics" class="nav-mobile-link" onclick="toggleMobileNav()">Analytics</a>
+      <a href="#consulting" class="nav-mobile-link" onclick="toggleMobileNav()">Consulting</a>
+      <a href="#training" class="nav-mobile-link" onclick="toggleMobileNav()">Training</a>
+      <a href="#plans" class="nav-mobile-link" onclick="toggleMobileNav()">Plans</a>
+      <a href="#commodity" class="nav-mobile-link" onclick="toggleMobileNav()">Commodity</a>
+      <button class="btn btn--primary w-full" onclick="openCta()">Book Consultation</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="hero">
+      <div class="hero-bg-orb hero-bg-orb--1"></div>
+      <div class="hero-bg-orb hero-bg-orb--2"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="badge animate-fade-up" style="--delay:0s">
+            <span class="badge-pulse"></span>
+            India's Premier Procurement Partner
+          </div>
+          <h1 class="hero-headline animate-fade-up" style="--delay:0.1s">
+            Managed procurement execution for
+            <span class="text-gradient">better buying outcomes.</span>
+          </h1>
+          <p class="hero-sub animate-fade-up" style="--delay:0.2s">
+            Sourcing smarter, negotiating harder, onboarding better vendors, and training stronger supply chain teams for the modern Indian enterprise.
+          </p>
+          <div class="hero-actions animate-fade-up" style="--delay:0.3s">
+            <button class="btn btn--primary btn--lg" onclick="openCta()">Book a Procurement Consultation</button>
+            <button class="btn btn--outline btn--lg" onclick="openCta()">Call for a Free Demo</button>
+            <a href="#vendors" class="btn-text-link">
+              Vendor Registration
+              <span class="material-symbols-outlined" style="font-size:1rem">arrow_forward</span>
+            </a>
+          </div>
+          <div class="hero-stats animate-fade-up" style="--delay:0.45s">
+            <div class="hero-stat">
+              <span class="hero-stat-num">15K+</span>
+              <span class="hero-stat-label">Pre-vetted Vendors</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">14%</span>
+              <span class="hero-stat-label">Avg. Spend Savings</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">50+</span>
+              <span class="hero-stat-label">Enterprise Clients</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual animate-fade-up" style="--delay:0.2s">
+          <div class="hero-img-wrap">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2bIuVt0NMcOfEvXXAewT3LK6bu_E46Tubqfswp71Wqu5jvPzvwOoBuPD_nA_CfZOG3VMC6SCgKByfdcKeLCAN8tmxGFrXmFjZvW1N-a6U-ParE8fUDC9g-4_eRyvxFykJUs6wtYeT7DP5SyLqF50oq7-e32qSBztiruawhrSv_8g4ImCtiD0JWn5pd5vea9euhh_vLVOjQrHo-83vMCAw0OePIiWRJ9SKw2_0yQ8559Rvek3jnQN5fTX9poIx3UaBLyYrgRYIac"
+              alt="High-end corporate warehouse with organized shelving and logistics staff"
+              class="hero-img"
+              loading="eager"
+            />
+            <div class="hero-img-badge">
+              <span class="material-symbols-outlined" style="color:var(--primary);font-size:1.1rem">verified</span>
+              <span>ISO 9001 Compliant Process</span>
+            </div>
+          </div>
+          <div class="hero-float-card hero-float-card--1">
+            <span class="material-symbols-outlined" style="color:var(--primary-container)">trending_up</span>
+            <div>
+              <div class="hero-float-num">₹1.42L</div>
+              <div class="hero-float-label">Est. savings today</div>
+            </div>
+          </div>
+          <div class="hero-float-card hero-float-card--2">
+            <span class="material-symbols-outlined" style="color:#22c55e">check_circle</span>
+            <div>
+              <div class="hero-float-num">3.2 Days</div>
+              <div class="hero-float-label">RFQ Turnaround</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST LOGOS ===== -->
+    <section class="trust-strip">
+      <p class="trust-label">Trusted by India's leading manufacturers</p>
+      <div class="trust-logos">
+        <span class="trust-logo">Tata Projects</span>
+        <span class="trust-logo">Ultratech Cement</span>
+        <span class="trust-logo">Thermax Group</span>
+        <span class="trust-logo">Larsen & Toubro</span>
+        <span class="trust-logo">Bharat Forge</span>
+        <span class="trust-logo">JSW Steel</span>
+      </div>
+    </section>
+
+    <!-- ===== VENDOR MANAGEMENT ===== -->
+    <section id="vendors" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Vendor Management</div>
+          <h2 class="section-title">Sophisticated Vendor Management</h2>
+          <div class="section-accent"></div>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-card bento-card--wide bento-card--featured reveal-up">
+            <span class="material-symbols-outlined bento-icon">inventory_2</span>
+            <h3 class="bento-title">End-to-End Governance</h3>
+            <p class="bento-text">We handle the full lifecycle from strategic sourcing to qualification. Our framework ensures every supplier meets rigorous Indian compliance standards and ESG benchmarks.</p>
+            <a href="#" class="btn-text-link" style="margin-top:1.5rem">Learn more <span class="material-symbols-outlined" style="font-size:0.9rem">arrow_forward</span></a>
+          </div>
+          <div class="bento-card reveal-up" style="--delay:0.1s">
+            <span class="material-symbols-outlined bento-icon bento-icon--accent">verified_user</span>
+            <h3 class="bento-title">Qualification</h3>
+            <p class="bento-text">Automated verification of GST, MSME status, and financial health.</p>
+          </div>
+          <div class="bento-card reveal-up" style="--delay:0.15s">
+            <span class="material-symbols-outlined bento-icon bento-icon--accent">handshake</span>
+            <h3 class="bento-title">Sourcing</h3>
+            <p class="bento-text">Access to a pre-vetted database of 15,000+ industrial vendors across India.</p>
+          </div>
+          <div class="bento-card bento-card--wide bento-card--dark reveal-up" style="--delay:0.2s">
+            <div class="bento-dark-content">
+              <h3 class="bento-title" style="color:#fff">Compliance &amp; Onboarding</h3>
+              <p class="bento-text" style="color:rgba(255,255,255,0.8);max-width:32rem">Streamlined digital onboarding workflows that reduce vendor setup time by 70% while maintaining absolute transparency.</p>
+              <button class="btn btn--primary-soft" style="margin-top:1.5rem" onclick="openCta()">Start Onboarding</button>
+            </div>
+            <span class="material-symbols-outlined bento-bg-icon">quick_reference_all</span>
+          </div>
+          <div class="bento-card reveal-up" style="--delay:0.25s">
+            <span class="material-symbols-outlined bento-icon bento-icon--accent">policy</span>
+            <h3 class="bento-title">ESG Compliance</h3>
+            <p class="bento-text">Environmental and social governance checks integrated into the vendor lifecycle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANALYTICS ===== -->
+    <section id="analytics" class="section section--alt">
+      <div class="container">
+        <div class="analytics-grid">
+          <div class="analytics-visual reveal-up">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-value">14%</div>
+                <div class="kpi-label">Avg. Spend Savings</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value">3.2 Days</div>
+                <div class="kpi-label">RFQ Turnaround</div>
+              </div>
+            </div>
+            <div class="spend-card">
+              <div class="spend-header">
+                <div>
+                  <div class="spend-title">Monthly Spend Analysis</div>
+                  <div class="spend-value">₹12.4 Cr <span class="spend-delta spend-delta--up">↑ 4.2%</span></div>
+                </div>
+                <div class="bar-chart" id="analyticsChart" aria-label="Spend bar chart"></div>
+              </div>
+              <div class="spend-breakdown">
+                <div class="spend-row">
+                  <span>Raw Materials</span>
+                  <span class="spend-pct">45%</span>
+                </div>
+                <div class="spend-bar-wrap"><div class="spend-bar" style="width:45%"></div></div>
+                <div class="spend-row">
+                  <span>Logistics</span>
+                  <span class="spend-pct">22%</span>
+                </div>
+                <div class="spend-bar-wrap"><div class="spend-bar" style="width:22%"></div></div>
+                <div class="spend-row">
+                  <span>Packaging</span>
+                  <span class="spend-pct">18%</span>
+                </div>
+                <div class="spend-bar-wrap"><div class="spend-bar" style="width:18%"></div></div>
+                <div class="spend-row">
+                  <span>Services</span>
+                  <span class="spend-pct">15%</span>
+                </div>
+                <div class="spend-bar-wrap"><div class="spend-bar" style="width:15%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="analytics-content reveal-up" style="--delay:0.15s">
+            <div class="section-tag">Spend Intelligence</div>
+            <h2 class="section-title">Unrivaled Spend Intelligence</h2>
+            <p class="section-sub">Data is the bedrock of procurement. We provide real-time dashboards that track every rupee from intent to invoice.</p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="material-symbols-outlined feature-icon">check_circle</span>
+                <div>
+                  <strong>RFQ Performance Tracking</strong>
+                  <p>Monitor every request for quotation through its full lifecycle.</p>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="material-symbols-outlined feature-icon">check_circle</span>
+                <div>
+                  <strong>Category-wise Savings Dashboards</strong>
+                  <p>Deep-dive savings attribution by commodity, category, and department.</p>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="material-symbols-outlined feature-icon">check_circle</span>
+                <div>
+                  <strong>Vendor Risk Scores</strong>
+                  <p>Algorithmic reliability analytics across your supplier base.</p>
+                </div>
+              </li>
+            </ul>
+            <button class="btn btn--primary" onclick="openCta()" style="margin-top:2rem">See Analytics Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONSULTING ===== -->
+    <section id="consulting" class="section consulting-section reveal-up">
+      <div class="container">
+        <div class="consulting-card">
+          <div class="consulting-bg-image">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt8RZLgyIH7Y_FwEDXqoNJXggSbVtOE5ph9-USlRYi_gtb5o4mx4trGNHD0iNRe6FWOp96RxEBfdI7t9QmXkre7wy6nAwQ1dVGefdtmvrvcAEHLkIL2p53hTt72ht9q7eoVDxwywO6xiBm8ggc335D_3z3Lp1_E_vjBK5QFh-6D2dD1nYMJeEmOjAG5nB7ZUamx0pw5vgUCfqpod_HY6ToaeaMNf70X6Fp1FKkJ4EzZStuW6tjgFu51pDvnpFgwsAFBMaz0RXszL8"
+              alt="Professional consulting session"
+            />
+          </div>
+          <div class="consulting-content">
+            <div class="section-tag" style="color:var(--primary-container);border-color:var(--primary-container-20)">Your Procurement Partner</div>
+            <h2 class="consulting-title">Your Managed Procurement Agent</h2>
+            <p class="consulting-sub">Krayan operates as an extension of your company. Within a strict authorization framework, we execute negotiations and onboarding while you maintain ultimate strategic control.</p>
+            <div class="consulting-pillars">
+              <div class="consulting-pillar">
+                <div class="consulting-pillar-icon">
+                  <span class="material-symbols-outlined">shield</span>
+                </div>
+                <div>
+                  <div class="consulting-pillar-title">Authorization Shield</div>
+                  <p class="consulting-pillar-text">Every transaction is validated through your internal hierarchy before execution.</p>
+                </div>
+              </div>
+              <div class="consulting-pillar">
+                <div class="consulting-pillar-icon">
+                  <span class="material-symbols-outlined">leak_remove</span>
+                </div>
+                <div>
+                  <div class="consulting-pillar-title">Zero-Leakage Framework</div>
+                  <p class="consulting-pillar-text">Eliminating systemic waste through standardized procurement policies.</p>
+                </div>
+              </div>
+              <div class="consulting-pillar">
+                <div class="consulting-pillar-icon">
+                  <span class="material-symbols-outlined">gavel</span>
+                </div>
+                <div>
+                  <div class="consulting-pillar-title">Legal Compliance</div>
+                  <p class="consulting-pillar-text">Full adherence to Indian procurement law, MSME obligations, and contract standards.</p>
+                </div>
+              </div>
+              <div class="consulting-pillar">
+                <div class="consulting-pillar-icon">
+                  <span class="material-symbols-outlined">query_stats</span>
+                </div>
+                <div>
+                  <div class="consulting-pillar-title">ROI Reporting</div>
+                  <p class="consulting-pillar-text">Monthly savings attribution reports that prove procurement value to leadership.</p>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn--primary" onclick="openCta()">Book a Consultation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMMODITY INTELLIGENCE ===== -->
+    <section id="commodity" class="section section--alt">
+      <div class="container">
+        <div class="commodity-header reveal-up">
+          <div>
+            <div class="section-tag">LME-Linked Tracking</div>
+            <h2 class="section-title">Commodity Intelligence</h2>
+            <p class="section-sub" style="margin-top:0.5rem">Real-time LME-linked metals tracking for accurate cost basis.</p>
+          </div>
+          <div class="commodity-timestamp" id="commodityTimestamp">
+            <span class="material-symbols-outlined" style="font-size:1rem">schedule</span>
+            Updated: <span id="updateTime">just now</span> · Source: LME.com
+          </div>
+        </div>
+        <div class="commodity-grid reveal-up" style="--delay:0.1s" id="commodityGrid">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="commodity-notice reveal-up" style="--delay:0.2s">
+          <span class="material-symbols-outlined" style="font-size:1rem">info</span>
+          Prices shown are indicative and sourced from public LME data. Contact us for live feed integration.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COST SIMULATOR ===== -->
+    <section id="calculator" class="section">
+      <div class="container">
+        <div class="sim-header reveal-up">
+          <div class="section-tag">Cost Intelligence</div>
+          <h2 class="section-title">Landed Cost Simulator</h2>
+          <p class="section-sub">Analyze total cost of ownership including logistics and statutory duties. Calculate instant savings scenarios.</p>
+        </div>
+        <div class="sim-grid reveal-up" style="--delay:0.1s">
+          <div class="sim-form">
+            <h3 class="sim-form-title">Input Parameters</h3>
+            <div class="form-group">
+              <label for="basePrice">Base Material Price (INR)</label>
+              <input type="number" id="basePrice" value="150000" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="qty">Quantity (MT)</label>
+              <input type="number" id="qty" value="10" min="0.1" step="0.1" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="freight">Freight (%)</label>
+                <input type="number" id="freight" value="2.5" min="0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="gst">GST (%)</label>
+                <input type="number" id="gst" value="18" min="0" step="0.5" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="insurance">Insurance (%)</label>
+                <input type="number" id="insurance" value="0.5" min="0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="krayanDiscount">Krayan Saving (%)</label>
+                <input type="number" id="krayanDiscount" value="5" min="0" max="30" step="0.5" />
+              </div>
+            </div>
+            <button class="btn btn--primary w-full" onclick="calculateCost()" id="calcBtn">
+              <span class="material-symbols-outlined" style="font-size:1rem">calculate</span>
+              Recalculate Savings
+            </button>
+          </div>
+          <div class="sim-result">
+            <div class="sim-result-header">
+              <span class="sim-result-label">Simulation Result</span>
+              <span class="sim-savings-badge" id="simSavingsBadge">Est. Savings: ₹1.42 Lacs</span>
+            </div>
+            <table class="sim-table" id="simTable">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Current (INR)</th>
+                  <th class="col-primary">Krayan Opt. (INR)</th>
+                </tr>
+              </thead>
+              <tbody id="simTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+            <div class="sim-chart" id="simChart" aria-label="Cost comparison chart"></div>
+            <p class="sim-disclaimer">* Estimates based on typical Krayan engagements. Actual savings vary by category and volume.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRAINING ===== -->
+    <section id="training" class="section training-section">
+      <div class="container">
+        <div class="training-grid">
+          <div class="training-content reveal-up">
+            <div class="section-tag" style="color:var(--primary-container);border-color:var(--primary-container-20)">Corporate Capability</div>
+            <h2 class="training-title">Upskilling for Supply Chain Excellence</h2>
+            <p class="training-sub">Elite procurement teams are built, not born. Krayan provides immersive workshops and analytics literacy programs designed for the Indian industrial landscape.</p>
+            <div class="training-modules">
+              <div class="training-module">
+                <div class="training-module-icon">
+                  <span class="material-symbols-outlined">psychology</span>
+                </div>
+                <div>
+                  <h4>Advanced Negotiation</h4>
+                  <p>High-stakes simulation-based programs for buyer psychology.</p>
+                </div>
+              </div>
+              <div class="training-module">
+                <div class="training-module-icon">
+                  <span class="material-symbols-outlined">monitoring</span>
+                </div>
+                <div>
+                  <h4>Analytics Literacy</h4>
+                  <p>Mastering spend-cube analysis and statistical forecasting.</p>
+                </div>
+              </div>
+              <div class="training-module">
+                <div class="training-module-icon">
+                  <span class="material-symbols-outlined">inventory</span>
+                </div>
+                <div>
+                  <h4>Inventory Optimization</h4>
+                  <p>EOQ models, safety stock, and lean inventory methodologies.</p>
+                </div>
+              </div>
+              <div class="training-module">
+                <div class="training-module-icon">
+                  <span class="material-symbols-outlined">diversity_3</span>
+                </div>
+                <div>
+                  <h4>Supplier Relationship</h4>
+                  <p>Strategic SRM frameworks for long-term partnership value.</p>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn--primary" onclick="openCta()" style="margin-top:2rem">Enquire About Training</button>
+          </div>
+          <div class="training-visual reveal-up" style="--delay:0.15s">
+            <div class="training-img-wrap">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ9ovkZROtz_THDmBPvk86hwSJ8Y-nfVcb7Z7N6KSpfXMGkXlEbFDRaZ8yivhNJvPpfk9UnnV6ImYOugaRisyN1uiwcieOaYN-pCJB4QPaK-mgrWsogndqL8GN6AHxGFai6e4JX4vRLvrRb5ZJI_KXatlXUeF4SoLUwhg7ZFsUDT3AxsOpzWXA_dEsnsxzr7zpZRCocxHQT7z4fcSDfPjtZcq2-WeUmtzyDNgwUdbp464HlAznT3usVJRB4U5R0IDOF13dwPjF998"
+                alt="Modern corporate workshop with professional mentors"
+                class="training-img"
+              />
+            </div>
+            <div class="training-stats-badge">
+              <div class="training-stat">
+                <span class="training-stat-num">500+</span>
+                <span class="training-stat-label">Professionals Trained</span>
+              </div>
+              <div class="training-stat-divider"></div>
+              <div class="training-stat">
+                <span class="training-stat-num">4.9/5</span>
+                <span class="training-stat-label">Avg. Rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLANS ===== -->
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="plans-header reveal-up">
+          <div class="section-tag">Flexible Models</div>
+          <h2 class="section-title">Engagement Models</h2>
+          <p class="section-sub">Flexible structures built to align our incentives with your savings targets.</p>
+        </div>
+        <div class="plans-grid">
+          <div class="plan-card reveal-up" style="--delay:0s">
+            <div class="plan-icon"><span class="material-symbols-outlined">trending_up</span></div>
+            <h3 class="plan-name">Savings-linked</h3>
+            <p class="plan-desc">A performance-first model where we earn only when you save. Purely success-fee based.</p>
+            <ul class="plan-features">
+              <li><span class="material-symbols-outlined">done</span> Spot Sourcing</li>
+              <li><span class="material-symbols-outlined">done</span> Negotiation Service</li>
+              <li><span class="material-symbols-outlined">done</span> Basic Analytics Report</li>
+              <li><span class="material-symbols-outlined">done</span> Email Support</li>
+            </ul>
+            <button class="btn btn--outline w-full" onclick="openCta()">Select Model</button>
+          </div>
+          <div class="plan-card plan-card--featured reveal-up" style="--delay:0.1s">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-icon plan-icon--featured"><span class="material-symbols-outlined">star</span></div>
+            <h3 class="plan-name">Hybrid Retainer</h3>
+            <p class="plan-desc">Monthly retainer plus a reduced savings share. Ideal for mid-market manufacturing.</p>
+            <ul class="plan-features">
+              <li><span class="material-symbols-outlined">done</span> Monthly Spend Review</li>
+              <li><span class="material-symbols-outlined">done</span> Vendor Management</li>
+              <li><span class="material-symbols-outlined">done</span> Market Intel Access</li>
+              <li><span class="material-symbols-outlined">done</span> Dedicated Account Manager</li>
+              <li><span class="material-symbols-outlined">done</span> Priority Support</li>
+            </ul>
+            <button class="btn btn--primary w-full" onclick="openCta()">Start Hybrid</button>
+          </div>
+          <div class="plan-card reveal-up" style="--delay:0.2s">
+            <div class="plan-icon"><span class="material-symbols-outlined">corporate_fare</span></div>
+            <h3 class="plan-name">Enterprise Desk</h3>
+            <p class="plan-desc">Your dedicated procurement outsourcing partner. Full integration and on-site support.</p>
+            <ul class="plan-features">
+              <li><span class="material-symbols-outlined">done</span> Dedicated Buyer Team</li>
+              <li><span class="material-symbols-outlined">done</span> Custom API Integration</li>
+              <li><span class="material-symbols-outlined">done</span> On-site Workshops</li>
+              <li><span class="material-symbols-outlined">done</span> 24/7 Support</li>
+            </ul>
+            <button class="btn btn--outline w-full" onclick="openCta()">Request Quote</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS + CTA ===== -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="testi-grid">
+          <div class="testi-block reveal-up">
+            <div class="testi-stars">
+              <span class="material-symbols-outlined star-icon" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined star-icon" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined star-icon" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined star-icon" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined star-icon" style="font-variation-settings:'FILL' 1">star</span>
+            </div>
+            <blockquote class="testi-quote">"Krayan transformed our supply chain from a cost center into a strategic lever. Their metals intelligence alone saved us 8% on annual procurement."</blockquote>
+            <div class="testi-author">
+              <div class="testi-avatar">
+                <span class="material-symbols-outlined" style="color:var(--primary)">person</span>
+              </div>
+              <div>
+                <div class="testi-name">Director of Operations</div>
+                <div class="testi-company">Leading EPC Firm, Maharashtra</div>
+              </div>
+            </div>
+          </div>
+          <div class="cta-card reveal-up" style="--delay:0.15s">
+            <div class="cta-card-orb"></div>
+            <h3 class="cta-card-title">Ready to optimize your procurement?</h3>
+            <p class="cta-card-sub">Join 50+ Indian enterprises sourcing smarter with Krayan.</p>
+            <button class="btn btn--primary btn--lg w-full" onclick="openCta()">Call for a Free Demo</button>
+            <p class="cta-card-note">No commitment required. 30-min discovery call.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Krayan</div>
+        <p class="footer-tagline">Transforming industrial procurement with technology and strategy.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="LinkedIn">
+            <span class="material-symbols-outlined">work</span>
+          </a>
+          <a href="#" class="footer-social" aria-label="Twitter">
+            <span class="material-symbols-outlined">language</span>
+          </a>
+          <a href="#" class="footer-social" aria-label="Email">
+            <span class="material-symbols-outlined">mail</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Solutions</div>
+        <ul class="footer-links">
+          <li><a href="#vendors">Vendor Management</a></li>
+          <li><a href="#analytics">Analytics</a></li>
+          <li><a href="#consulting">Consulting</a></li>
+          <li><a href="#training">Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#commodity">Commodity Prices</a></li>
+          <li><a href="#calculator">Cost Simulator</a></li>
+          <li><a href="#plans">Engagement Models</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@krayanprocurement.com">hello@krayanprocurement.com</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="#">Mumbai, Maharashtra</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Krayan Procurement Consultancy. Empowering India's B2B Ecosystem.</span>
+      <span>Made with precision in India 🇮🇳</span>
+    </div>
+  </footer>
+
+  <!-- ===== CTA MODAL ===== -->
+  <div class="modal-overlay" id="ctaModal" onclick="closeCta(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeCta()" aria-label="Close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="modal-icon">
+        <span class="material-symbols-outlined" style="font-size:2rem;color:var(--primary)">calendar_month</span>
+      </div>
+      <h2 class="modal-title" id="modalTitle">Book Your Free Discovery Call</h2>
+      <p class="modal-sub">30 minutes. No obligation. Our procurement experts will map out a savings roadmap for your business.</p>
+      <form class="modal-form" onsubmit="submitCta(event)">
+        <div class="form-group">
+          <label for="ctaName">Full Name</label>
+          <input type="text" id="ctaName" placeholder="Priya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="ctaEmail">Work Email</label>
+          <input type="email" id="ctaEmail" placeholder="priya@company.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ctaPhone">Phone</label>
+            <input type="tel" id="ctaPhone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="ctaSpend">Annual Procurement Spend</label>
+            <select id="ctaSpend">
+              <option>Under ₹1 Cr</option>
+              <option>₹1–5 Cr</option>
+              <option>₹5–25 Cr</option>
+              <option>₹25–100 Cr</option>
+              <option>₹100 Cr+</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary w-full btn--lg">
+          <span class="material-symbols-outlined" style="font-size:1rem">send</span>
+          Schedule My Call
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
